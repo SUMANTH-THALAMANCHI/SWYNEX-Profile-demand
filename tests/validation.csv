@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (practice data),"OK: 160 rows, 8 SKUs, 160 missing SKU-weeks","OK: 160 rows, 8 SKUs, 160 missing SKU-weeks, total demand 2618",PASS,tests/test_log.txt
+T02,"Normal input, synthetic gap at week 2","OK: 2 rows, 1 SKUs, 1 missing SKU-weeks, total demand 30","OK: 2 rows, 1 SKUs, 1 missing SKU-weeks, total demand 30",PASS,tests/test_log.txt
+T03,Empty input,REJECTED: input file is empty,REJECTED: input file is empty,PASS,tests/test_log.txt
+T04,Missing demand value,REJECTED: blank values found,REJECTED: blank values found (not filled automatically),PASS,tests/test_log.txt
+T05,Constraint: negative demand,REJECTED: negative values in demand,REJECTED: negative values in demand,PASS,tests/test_log.txt
+T06,Constraint: duplicate sku-week,REJECTED: duplicate sku-week rows,REJECTED: duplicate sku-week rows,PASS,tests/test_log.txt

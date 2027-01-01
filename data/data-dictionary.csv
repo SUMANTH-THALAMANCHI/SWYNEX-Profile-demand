@@ -1,0 +1,7 @@
+field,example,meaning_or_unit
+sku,SKU-001,Synthetic identifier; preserve as text
+week,1,Week; fictional practice value
+demand,26,Demand; fictional practice value
+on_hand,36,On hand; fictional practice value
+lead_time_days,3,Lead time days; fictional practice value
+unit_cost,22,Unit cost; fictional practice value

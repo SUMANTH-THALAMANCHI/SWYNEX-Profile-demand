@@ -1,0 +1,35 @@
+T01 Normal input (practice data)
+  input: data/practice-data.csv
+  expected: OK: 160 rows, 8 SKUs, 160 missing SKU-weeks
+  observed: OK: 160 rows, 8 SKUs, 160 missing SKU-weeks, total demand 2618
+  PASS
+
+T02 Normal input, synthetic gap at week 2
+  input: 'sku,week,demand,on_hand,lead_time_days,unit_cost\nS1,1,10,5,2,1\nS1,3,20,5,2,1\n'
+  expected: OK: 2 rows, 1 SKUs, 1 missing SKU-weeks, total demand 30
+  observed: OK: 2 rows, 1 SKUs, 1 missing SKU-weeks, total demand 30
+  PASS
+
+T03 Empty input
+  input: ''
+  expected: REJECTED: input file is empty
+  observed: REJECTED: input file is empty
+  PASS
+
+T04 Missing demand value
+  input: 'sku,week,demand,on_hand,lead_time_days,unit_cost\nS1,1,,5,2,1\n'
+  expected: REJECTED: blank values found
+  observed: REJECTED: blank values found (not filled automatically)
+  PASS
+
+T05 Constraint: negative demand
+  input: 'sku,week,demand,on_hand,lead_time_days,unit_cost\nS1,1,-4,5,2,1\n'
+  expected: REJECTED: negative values in demand
+  observed: REJECTED: negative values in demand
+  PASS
+
+T06 Constraint: duplicate sku-week
+  input: 'sku,week,demand,on_hand,lead_time_days,unit_cost\nS1,1,4,5,2,1\nS1,1,6,5,2,1\n'
+  expected: REJECTED: duplicate sku-week rows
+  observed: REJECTED: duplicate sku-week rows
+  PASS
